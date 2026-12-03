@@ -7,6 +7,8 @@ from sklearn.metrics import confusion_matrix, accuracy_score
 df = pd.read_csv('train.csv')
 df_test = pd.read_csv('test.csv')
 
+# Respaldo de la columna ID
+ID = df_test['id']
 
 # 2. Eliminar columnas innecesarias 
 df = df.drop(['id', 'bdate', 'city', 'last_seen', 'occupation_name', 'career_start', 'career_end', 'langs'], axis=1)
@@ -136,4 +138,9 @@ classifier.fit(X_train, y_train)
 
 y_pred = classifier.predict(X_test)
 
-print(y_pred)
+
+result = pd.DataFrame({'id':ID, 'result':y_pred})
+
+submit = result.to_csv('modelo_1.csv', index=False)
+
+print(result)
