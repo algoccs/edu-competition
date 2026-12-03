@@ -7,6 +7,7 @@ from sklearn.metrics import confusion_matrix, accuracy_score
 df = pd.read_csv('train.csv')
 df_test = pd.read_csv('test.csv')
 
+
 # 2. Eliminar columnas innecesarias 
 df = df.drop(['id', 'bdate', 'city', 'last_seen', 'occupation_name', 'career_start', 'career_end', 'langs'], axis=1)
 
@@ -118,11 +119,10 @@ print("\n--- DATASET LIMPIO Y LISTO PARA DATAFRAME TEST ---")
 df_test.info()
 # PREPARACIÓN Y ENTRENAMIENTO DEL MODELO
 
-X = df.drop('result', axis=1)
-y = df['result']
+X_train = df.drop('result', axis=1)
+y_train = df['result']
 
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+X_test = df_test
 
 
 sc = StandardScaler()
@@ -136,9 +136,4 @@ classifier.fit(X_train, y_train)
 
 y_pred = classifier.predict(X_test)
 
-
-porcentaje_acierto = accuracy_score(y_test, y_pred) * 100
-print(f"\n--- RESULTADOS DEL MODELO ---")
-print(f"Porcentaje de aciertos (Accuracy): {porcentaje_acierto:.2f}%")
-print("\nMatriz de confusión:")
-print(confusion_matrix(y_test, y_pred))
+print(y_pred)
